@@ -2359,3 +2359,33 @@ html.dark .source-note {
   background: #123a44;
   color: #ffffff;
 }
+
+/* إصلاح 349: اتجاه أرقام الفصول ثابت، ومسافة سفلية حتى لا يغطي الشريط العائم
+   زر «أحتاج مساعدة الآن» ولا آخر سطر في التذييل عند نهاية التمرير */
+.class-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+@media screen {
+  body {
+    padding-bottom: 104px;
+  }
+
+  footer,
+  .audience a.help-now {
+    scroll-margin-bottom: 120px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    padding-bottom: 200px;
+  }
+
+  footer,
+  .audience a.help-now {
+    scroll-margin-bottom: 210px;
+  }
+}
