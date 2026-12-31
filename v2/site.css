@@ -872,7 +872,9 @@ a{color:#0A4F42}
 h1,h2,h3{color:#0B3D33}
 .lead,.card p,.stat .label,.footer-meta,.quiz-feedback{color:var(--muted)}
 /* إلغاء كل الحركة والتأثيرات */
-*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}
+body *:not(svg):not(svg *),*::before,*::after{animation:none!important;transition:none!important}
+/* لا transform:none عامة: كانت تتغلب على transform عناصر SVG فتُقص الرسوم ويخرج العضو من مكانه (٩٦٤) */
+.card:hover,.topbar a:hover,.btn:hover,.emergency-bar a:hover{transform:none}
 .card,.card .icon,.card h3,.card p{transform:none!important}
 .reveal-3d{opacity:1!important}
 .site-header,.site-footer,.hero,.notice,.card,.toc,.faq details,.quiz-q,
@@ -1030,3 +1032,175 @@ td{border:1px solid var(--border);padding:10px 14px}
   td{border-color:#46564E}
 }
 @media print{.sections-btn,.sections-panel,.fb-tabs,.topbar{display:none!important}body{padding-bottom:0;background:#FFFFFF;color:#000000}}
+
+/* ============================================================
+   هوية جديدة تاني — طلب محمد (٩٢٣): كحلي وسماوي ونحاسي بدل
+   الأخضر، هامش يمين وشمال واضح (٩١٨)، بلا شريط تمرير لقائمة
+   الأقسام (٩٢٢)، وcolor-scheme صريح (٩٢١) حتى لا يفرض المتصفح
+   وضعًا ليليًا يعكس الألوان.
+   ============================================================ */
+:root{color-scheme:light dark;
+  --primary:#12355B;--primary-light:#12355B;--primary-soft:#E1EBF5;
+  --gold:#9A4A00;--gold-soft:#FBEEDD;--gold-dark:#7E3C00;
+  --text:#16222E;--muted:#3E4E5E;--page:#EEF2F6;--card:#FFFFFF;
+  --border:#AFC0D0;--ok:#0E6B7A;--ok-soft:#E0F0F2;
+  --glass-line:#AFC0D0;--glass-edge:#AFC0D0;
+}
+body{background:var(--page);color:var(--text)}
+a{color:#0F3E6E}
+h1,h2,h3,.card h3,.faq summary,.sections-panel h2,.site-title,.organ-name{color:#0E2A47}
+.site-header{border-bottom-color:#12355B}
+.developer-name{color:#7E3C00}
+.sidebar a.current,.sections-panel a.current{background:#12355B;color:#FFFFFF;border-inline-start-color:#9A4A00}
+.hero{background:#0E2A47;border-color:#0E2A47;color:#FFFFFF}
+.hero h1,.hero p{color:#FFFFFF}
+.btn{border-color:#12355B}
+.btn-primary{background:#FFFFFF;color:#0E2A47;border-color:#FFFFFF}
+.btn-primary:hover{background:#E1EBF5;color:#0E2A47}
+.hero .btn-ghost{color:#FFFFFF;border-color:#FFFFFF}
+.hero .btn-ghost:hover{background:#12355B;color:#FFFFFF}
+.btn-ghost{background:#FFFFFF;color:#0F3E6E}
+.btn-ghost:hover{background:var(--primary-soft);color:#0F3E6E}
+a.card:hover{border-color:#12355B}
+.card .icon{background:var(--primary-soft)}
+.stat{border-top-color:#9A4A00}
+.stat .value{color:#0E2A47}
+.notice{background:var(--primary-soft);border-inline-start-color:#12355B}
+.notice-ok{background:var(--ok-soft);border-inline-start-color:#0E6B7A}
+.fact h3{color:#0E6B7A}
+.faq summary::after,.section-end::before,.section-end::after{color:#9A4A00}
+.prev-next a{color:#0F3E6E}
+.prev-next a:hover{background:var(--primary-soft);border-color:#12355B}
+.quiz-opt:hover:not(:disabled){background:var(--primary-soft);border-color:#12355B}
+.quiz-opt.correct{background:var(--ok-soft);border-color:#0E6B7A;color:#0B3D44}
+.topbar a{color:#0F3E6E}
+.topbar a:hover{background:var(--primary-soft)}
+.students-line{color:#0E2A47}
+.read-progress{background:#9A4A00}
+.sections-btn{background:#12355B;border-color:#0E2A47;color:#FFFFFF}
+.sections-btn:hover{background:#0F3E6E}
+.sections-panel{scrollbar-width:none}
+.sections-panel::-webkit-scrollbar{display:none;width:0;height:0}
+.fb-tabs a{color:#3E4E5E}
+.fb-tabs a:hover{background:var(--primary-soft)}
+.fb-tabs a.active{color:#12355B;border-bottom-color:#9A4A00}
+@media (max-width:860px){.fb-tabs a.active{border-top-color:#9A4A00}}
+.site-footer{background:#0E1E33;border-top-color:#9A4A00;color:#FFFFFF}
+.site-footer .developer-name{color:#F5B97A}
+.contact-icons a{color:#0E2A47}
+.contact-icons a:hover{background:#E1EBF5;color:#0E2A47}
+th{background:#0E2A47;color:#FFFFFF}
+.substance-btn{color:#0E2A47;border-color:#12355B}
+.substance-btn:hover{background:var(--primary-soft)}
+.substance-btn.active{background:#12355B;color:#FFFFFF}
+.organ-btn:hover{border-color:#12355B;background:var(--primary-soft)}
+.organ-btn.active{background:var(--primary-soft);border-color:#0E2A47;box-shadow:inset 0 0 0 2px #0E2A47}
+.organ-detail{background:var(--gold-soft);border-color:#9A4A00}
+.organ-detail h3,.detail-sev{color:#6E3500}
+/* هامش يمين وشمال واضح في كل الصفحات (٩١٨) */
+.layout{width:calc(100% - 56px);max-width:1220px;margin-inline:auto;padding-inline:0}
+.header-inner,.footer-inner{margin-inline:28px}
+@media (max-width:860px){
+  .layout{width:calc(100% - 36px)}
+  .header-inner,.footer-inner{margin-inline:18px}
+}
+/* العضو ينبض ويتلف حسب الشدة (٩١٧) */
+.organ-stage{background:#FFFFFF;border:2px solid var(--border);border-radius:12px;
+  padding:18px;margin:0 0 18px;text-align:center}
+.organ-stage svg{width:min(340px,86vw);height:auto;display:block;margin-inline:auto}
+.organ-pulse{transform-origin:150px 115px}
+.organ-stage.sev-1 .organ-pulse{animation:organ-pulse 1.7s ease-in-out infinite!important}
+.organ-stage.sev-2 .organ-pulse{animation:organ-pulse 1.1s ease-in-out infinite!important}
+.organ-stage.sev-3 .organ-pulse{animation:organ-pulse .68s ease-in-out infinite!important}
+@keyframes organ-pulse{0%,100%{transform:scale(1)}18%{transform:scale(1.07)}36%{transform:scale(1)}54%{transform:scale(1.045)}}
+.organ-stage .damage{fill:#2E2320;stroke:#2E2320;opacity:0}
+.organ-stage.sev-1 .damage{opacity:.28}
+.organ-stage.sev-2 .damage{opacity:.55}
+.organ-stage.sev-3 .damage{opacity:.85}
+.organ-stage.sev-2 .organ-fill{filter:saturate(.55) brightness(.88)}
+.organ-stage.sev-3 .organ-fill{filter:saturate(.3) brightness(.68)}
+.stage-caption{font-weight:800;color:#0E2A47;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.organ-pulse{animation:none!important}}
+@media (prefers-color-scheme:dark){
+  :root{--primary:#9CC4E8;--primary-light:#9CC4E8;--primary-soft:#1B3049;
+    --gold:#F5B97A;--gold-soft:#3D2A14;--gold-dark:#F5B97A;
+    --text:#F0F4F8;--muted:#C4D2DE;--page:#0D1622;--card:#172635;
+    --border:#3E556E;--ok:#7FD1DE;--ok-soft:#14323A;--glass-line:#3E556E}
+  body{background:#0D1622;color:#F0F4F8}
+  a{color:#A9D1F5}
+  h1,h2,h3,.card h3,.faq summary,.sections-panel h2,.site-title,.organ-name{color:#EAF2FA}
+  .site-header{background:#101E2E;border-bottom-color:#9CC4E8}
+  .developer-name{color:#F5B97A}
+  .hero{background:#0E2A47;border-color:#9CC4E8}
+  .card,.toc,.faq details,.quiz-q,.stat,.sidebar,.sections-panel,.fb-tabs,
+  .prev-next a,.myth-fact,.video-card,.body-lab,.organ-stage{background:#172635;border-color:#3E556E;color:#F0F4F8}
+  .stage-caption{color:#EAF2FA}
+  .notice{background:#1B3049;color:#F0F4F8}
+  .fact h3{color:#7FD1DE}
+  .topbar a,.btn-ghost,.quiz-opt,.substance-btn,.organ-btn{background:#172635;color:#EAF2FA;border-color:#3E556E}
+  .substance-btn{border-color:#9CC4E8}
+  .substance-btn.active{background:#12355B;color:#FFFFFF}
+  .organ-btn.active{background:#1B3049;border-color:#9CC4E8;box-shadow:inset 0 0 0 2px #9CC4E8}
+  .organ-detail{background:#3D2A14;border-color:#F5B97A;color:#FFF3E2}
+  .organ-detail h3,.detail-sev{color:#F5B97A}
+  .fb-tabs a{color:#C4D2DE}
+  .fb-tabs a.active{color:#9CC4E8;border-bottom-color:#F5B97A}
+  @media (max-width:860px){.fb-tabs a.active{border-top-color:#F5B97A}}
+  .sections-panel a{color:#F0F4F8}
+  .sections-panel a.current,.sidebar a.current{background:#12355B;color:#FFFFFF}
+  .prev-next a{color:#A9D1F5}
+  .students-line{color:#EAF2FA}
+}
+
+/* الأسئلة الشائعة: تنسيق واحد لكل سؤال وهوامش واضحة (٩٢٩، ٩٣١) */
+.faq details{margin:0 0 14px;padding:0 26px;text-align:start;border-radius:12px}
+.faq summary{text-align:start;padding:18px 0}
+.faq details p{text-align:start;padding:0 0 8px;margin:0}
+.faq details ul{text-align:start;margin:0 0 18px;padding-inline-start:1.4em}
+.faq details li{text-align:start;margin:6px 0}
+main .faq{text-align:start}
+@media (max-width:640px){.faq details{padding:0 18px}}
+
+/* إصلاح ٩٣٥: روابط الفهرس مقروءة في الوضعين، وصور الأقسام كاملة بلا قص */
+.toc a{color:#0F3E6E;font-weight:700}
+.content figure.art{text-align:center;margin:0 auto 20px}
+.content figure svg,.content figure.art svg{width:min(320px,82vw);height:auto;max-height:none;display:block;margin-inline:auto}
+@media (prefers-color-scheme:dark){
+  .toc a{color:#A9D1F5}
+  .lead,.card p,.stat .label,.footer-meta,.quiz-feedback,.body-lab-note,.section-end{color:#C4D2DE}
+}
+
+/* جسم بشري كارتون جنب العضو (٩٤٢) */
+.stage-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
+.stage-row .cartoon-body{width:min(190px,52vw);height:auto}
+.body-marker{transform-origin:center;transform-box:fill-box;animation:organ-pulse 1.1s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.body-marker{animation:none!important}}
+.stage-row .cartoon-body{width:min(330px,88vw)}
+
+/* إصلاح ملاحظة طه (٩٤٩): النبض بخاصية scale حتى لا تلغيه
+   قاعدة transform:none!important العامة */
+@keyframes organ-pulse{0%,100%{scale:1}18%{scale:1.07}36%{scale:1}54%{scale:1.045}}
+.organ-pulse,.body-marker{transform-box:fill-box;transform-origin:center}
+
+/* اللافتات مركبة بشكل سليم (٩٥٤، ٩٥٥): نص HTML واضح لا نص
+   داخل رسم يقص، وألوان مقروءة في الوضعين */
+.banner-smoke{display:flex!important;align-items:center;gap:22px;margin:28px 0;padding:24px 28px;
+  background:#FFFFFF;border:3px solid #12355B;border-radius:14px;text-align:start}
+.banner-smoke .b-art{flex:0 0 110px;max-width:110px}
+.banner-smoke .b-art svg{width:100%;height:auto;display:block}
+.banner-smoke .b-txt strong{display:block;font-size:1.6rem;color:#9E1B12;margin-bottom:6px;line-height:1.5}
+.banner-smoke .b-txt span{display:block;color:#16222E;font-size:1.05rem;line-height:1.85}
+@media (max-width:640px){.banner-smoke{flex-direction:column;text-align:center;padding:20px}
+  .banner-smoke .b-art{flex-basis:84px;max-width:84px}}
+@media (prefers-color-scheme:dark){
+  .banner-smoke{background:#172635;border-color:#9CC4E8}
+  .banner-smoke .b-txt strong{color:#FFB4A8}
+  .banner-smoke .b-txt span{color:#F0F4F8}
+}
+
+/* تأكيد إصلاح ٩٦٤: حركة النبض وحدها مسموحة، وبقية الحركة ملغاة */
+.organ-stage.sev-1 .organ-pulse{animation:organ-pulse 1.7s ease-in-out infinite!important}
+.organ-stage.sev-2 .organ-pulse{animation:organ-pulse 1.1s ease-in-out infinite!important}
+.organ-stage.sev-3 .organ-pulse{animation:organ-pulse .68s ease-in-out infinite!important}
+.body-marker{animation:organ-pulse 1.1s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.organ-pulse,.body-marker{animation:none!important}}
