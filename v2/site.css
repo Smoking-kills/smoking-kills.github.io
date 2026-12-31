@@ -1426,3 +1426,22 @@ details[open]{transform:none}
   .emergency-bar a{padding:12px 8px}
   .card{padding:18px 16px}
 }
+
+/* طلبات محمد (١٠٣٣، ١٠٣٤، ١٠٣٧) وملاحظات فكري (١٠٣٦):
+   زرارا «الرئيسية» و«كل الأقسام» اتشالوا من كل الصفحات،
+   وشريط علوي محجوز لزر الأقسام على كل العروض (موبايل
+   وكمبيوتر وشاشة كبيرة) فلا يركب على أي عنصر، وكروت
+   الطوارئ بارتفاع واحد، وواجهة أخف بعد شيل أزرارها. */
+body{padding-top:72px}
+.sections-panel{top:72px}
+.emergency-bar{align-items:stretch}
+.emergency-bar a{height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero{padding:30px 32px}
+@media (max-width:860px){
+  body{padding-top:64px}
+  .sections-panel{top:60px}
+  .hero{padding:24px 18px}
+}
+@media (min-width:1600px){
+  .layout{max-width:1440px}
+}
