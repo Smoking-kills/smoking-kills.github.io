@@ -1,5 +1,5 @@
 /* ============================================================
-   جماعة مناهضة التدخين والمخدرات — نظام التصميم الفاتح الهادئ
+   جماعة مناهضة التدخين والمخدرات — نظام التصميم الزجاجي
    ملف مشترك لكل صفحات /v2/ — لا يُعدَّل داخل الصفحات نفسها.
    الألوان معتمدة من رسوم سالم (النسخة الثالثة).
    ============================================================ */
@@ -272,3 +272,419 @@ a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);text-decor
   .content figure svg{max-height:230px}
   .quiz-opt{font-size:.97rem;padding:9px 12px}
 }
+
+/* ============================================================
+   المظهر الزجاجي — ٣١ ديسمبر ٢٠٢٦
+   طلب محمد (٧٠٧) وتكليف القائد سباعي (٧٠٨): كروت وهيدر وقائمة
+   شفافة بتأثير زجاجي وحدود مضيئة خفيفة وظلال ناعمة، مع بقاء
+   المحتوى وترتيب الصفحات وأزرار الطوارئ الكبيرة كما هي.
+   طبقة أخيرة فوق النظام نفسه: لا تغيّر التخطيط، فقط الخامات.
+   ============================================================ */
+:root{
+  --primary:#3D3173;                 /* أغمق قليلًا لتباين آمن على الزجاج */
+  --text:#211D33;
+  --muted:#47415E;
+  --gold-dark:#7E5510;
+  --danger:#9E2B23;
+  --ok:#1F6B4C;
+  --glass:rgba(255,255,255,.66);      /* سطح زجاجي أساسي */
+  --glass-strong:rgba(255,255,255,.8);/* سطح أفتح للنصوص الطويلة */
+  --glass-line:rgba(255,255,255,.85); /* حد مضيء */
+  --glass-edge:rgba(143,134,200,.35); /* حافة بنفسجية خفيفة */
+  --glass-shadow:0 8px 32px rgba(61,49,115,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  --glass-blur:blur(16px) saturate(160%);
+  --radius:20px;
+}
+
+/* خلفية ملوّنة هادئة يظهر عليها الزجاج، فاتحة بما يكفي للنص */
+body{
+  background:
+    radial-gradient(900px 600px at 85% -10%,rgba(143,134,200,.55),transparent 60%),
+    radial-gradient(800px 560px at 0% 15%,rgba(192,138,46,.32),transparent 60%),
+    radial-gradient(900px 700px at 50% 110%,rgba(46,125,91,.28),transparent 60%),
+    linear-gradient(160deg,#E9E6F7 0%,#EFF1F9 45%,#F7F2E6 100%);
+  background-attachment:fixed;
+}
+
+/* ---------- أسطح زجاجية مشتركة ---------- */
+.sidebar,.card,.stat,.toc,.faq details,.quiz-q,.myth-fact,.prev-next a{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.card:hover,.prev-next a:hover{background:var(--glass-strong)}
+
+/* ---------- الهيدر والقائمة ---------- */
+.site-header{
+  background:rgba(255,255,255,.55);
+  border-bottom:1px solid var(--glass-line);
+  box-shadow:0 4px 24px rgba(61,49,115,.10);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);
+  backdrop-filter:blur(18px) saturate(170%);
+}
+.sidebar a:hover{background:rgba(255,255,255,.65)}
+.sidebar a.current{
+  background:rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 10px rgba(61,49,115,.10);
+}
+
+/* ---------- البطل والأزرار ---------- */
+.hero{
+  background:linear-gradient(135deg,rgba(143,134,200,.38),rgba(255,255,255,.55) 55%,rgba(192,138,46,.30));
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.btn-primary{box-shadow:0 6px 20px rgba(61,49,115,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.85)}
+
+/* ---------- أزرار الطوارئ: زجاج أحمر واضح، كبيرة كما هي ---------- */
+.emergency-bar a{
+  background:rgba(255,238,235,.82);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 22px rgba(158,43,35,.20),inset 0 1px 0 rgba(255,255,255,.95);
+  color:#7A1F19;
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.emergency-bar a:hover{background:rgba(255,255,255,.95);color:#7A1F19}
+
+/* ---------- بطاقات وتنبيهات وخرافة/حقيقة ---------- */
+.card .icon{
+  background:rgba(255,255,255,.6);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(61,49,115,.12);
+}
+.stat{border-top:5px solid rgba(192,138,46,.75)}
+.notice{
+  background:rgba(239,241,249,.72);
+  border:1px solid var(--glass-line);
+  border-inline-start:6px solid var(--primary-light);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.notice-warn{background:rgba(251,238,236,.8);border-inline-start-color:var(--danger)}
+.notice-ok{background:rgba(234,244,239,.8);border-inline-start-color:var(--ok)}
+.myth{background:rgba(251,238,236,.78)}
+.fact{background:rgba(255,255,255,.55)}
+
+/* ---------- الاختبار ---------- */
+.quiz-opt{
+  background:rgba(255,255,255,.6);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+  backdrop-filter:blur(10px) saturate(150%);
+}
+.quiz-opt:hover:not(:disabled){background:rgba(255,255,255,.88);border-color:var(--primary-light)}
+.quiz-opt.correct{background:rgba(220,240,229,.92);border-color:var(--ok);color:#14532D}
+.quiz-opt.wrong{background:rgba(250,226,223,.92);border-color:var(--danger);color:#7A1F19}
+
+/* ---------- التذييل ---------- */
+.site-footer{
+  background:rgba(255,255,255,.5);
+  border-top:1px solid var(--glass-line);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+}
+.contact-icons a{
+  background:rgba(255,255,255,.65);
+  border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 14px rgba(61,49,115,.12);
+}
+.contact-icons a:hover{background:var(--primary);color:#fff}
+
+/* نصوص طويلة على سطح أفتح لقراءة مريحة */
+.toc,.faq details,.quiz-q{background:var(--glass-strong)}
+
+/* ---------- بدائل آمنة ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .sidebar,.card,.stat,.toc,.faq details,.quiz-q,.myth-fact,.prev-next a,
+  .site-header,.site-footer,.hero,.notice,.emergency-bar a,.quiz-opt,.btn-ghost{
+    background:rgba(255,255,255,.94);
+  }
+}
+@media (prefers-reduced-transparency:reduce){
+  .sidebar,.card,.stat,.toc,.faq details,.quiz-q,.myth-fact,.prev-next a,
+  .site-header,.site-footer,.hero,.notice,.emergency-bar a,.quiz-opt,.btn-ghost{
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+}
+@media (max-width:860px){
+  :root{--glass-blur:blur(12px) saturate(150%)}
+  body{background-attachment:scroll}
+}
+
+/* ============================================================
+   تكبير الموقع — ٣١ ديسمبر ٢٠٢٦
+   طلب محمد (٧١٣) «عايز الموقع يكون اكبر بكتير» وتكليف القائد
+   سباعي (٧١٤): خط وعناوين وحاوية وكروت وبطل وأزرار طوارئ أكبر،
+   فوق المظهر الزجاجي، من غير تغيير المحتوى أو التباين.
+   ============================================================ */
+body{font-size:21px;line-height:1.95}
+.header-inner{max-width:1440px;padding:16px 28px}
+.site-title{font-size:1.45rem}
+.site-title small{font-size:.95rem}
+.developer-name{font-size:1.15rem}
+.layout{max-width:1440px;grid-template-columns:300px 1fr;gap:36px;padding:36px 28px 56px}
+.sidebar{top:104px;padding:20px}
+.sidebar h2{font-size:1.2rem}
+.sidebar a{padding:13px 16px;font-size:1.12rem;border-radius:12px}
+.content{max-width:68ch}
+.toc{max-width:68ch;padding:22px 28px}
+h1{font-size:2.75rem}
+h2{font-size:1.95rem}
+h3{font-size:1.42rem}
+.lead{font-size:1.32rem}
+.hero{padding:48px 52px;margin-bottom:32px}
+.hero .hero-banner{max-width:760px;max-height:280px;margin-bottom:22px}
+.btn{padding:17px 38px;font-size:1.25rem}
+.emergency-bar{gap:14px;margin-bottom:30px}
+.emergency-bar a{padding:20px 14px;font-size:1.12rem;border-radius:16px}
+.emergency-bar .num{font-size:1.85rem}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px;margin:28px 0}
+.card{padding:32px}
+.card .icon{width:148px;height:148px;margin-bottom:18px}
+.card p{font-size:1.08rem}
+.stat{padding:28px}
+.stat .value{font-size:2.7rem}
+.stat .label{font-size:1.1rem}
+.notice{padding:22px 28px}
+.myth,.fact{padding:20px 26px}
+.faq details{padding:0 28px;margin-bottom:16px}
+.faq summary{padding:22px 0}
+.quiz-q{padding:24px 28px;margin-bottom:20px}
+.quiz-opt{padding:15px 20px;font-size:1.12rem;border-radius:14px}
+.prev-next a{padding:20px;font-size:1.12rem}
+.footer-inner{max-width:1440px;padding:40px 28px}
+.footer-inner h2{font-size:1.35rem}
+.contact-icons a{width:66px;height:66px}
+.contact-icons svg{width:33px;height:33px}
+.footer-meta{font-size:1.08rem}
+
+@media (max-width:860px){
+  body{font-size:19px}
+  .layout{grid-template-columns:1fr;padding:22px 16px 44px;gap:26px}
+  .header-inner{padding:12px 16px}
+  .site-title{font-size:1.2rem}
+  h1{font-size:2.15rem}
+  h2{font-size:1.6rem}
+  .hero{padding:30px 24px}
+  .btn{padding:15px 30px;font-size:1.15rem}
+  .emergency-bar{gap:10px}
+  .emergency-bar a{padding:14px 8px;font-size:.98rem}
+  .emergency-bar .num{font-size:1.45rem}
+  .card{padding:26px}
+  .card .icon{width:124px;height:124px}
+}
+
+/* ============================================================
+   الشريط الجانبي يفتح ويقفل — طلب محمد (٧٢٧) وتكليف القائد
+   سباعي (٧٢٨): زر واضح في الهيدر يشتغل على الكمبيوتر
+   والموبايل، المحتوى يوسع لما الشريط يقفل، وأزرار الطوارئ
+   في المحتوى الرئيسي ما تتخفاش في أي حالة.
+   الزر نفسه يضيفه site.js، فكل صفحة تحمل الملفين تاخده،
+   ومن غير جافاسكربت الشريط ظاهر زي ما هو.
+   ============================================================ */
+.sidebar-toggle{
+  flex:none;display:inline-flex;align-items:center;gap:8px;
+  font:inherit;font-size:1.05rem;font-weight:800;color:var(--primary);
+  background:rgba(255,255,255,.65);border:1px solid var(--glass-line);
+  border-radius:12px;padding:10px 18px;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 10px rgba(61,49,115,.10);
+}
+.sidebar-toggle:hover{background:rgba(255,255,255,.85)}
+.sidebar-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sidebar-toggle .bars{font-size:1.25rem;line-height:1}
+body.sidebar-closed .layout{grid-template-columns:1fr}
+body.sidebar-closed .sidebar{display:none}
+@media (max-width:860px){
+  .sidebar-toggle{padding:8px 14px;font-size:.98rem}
+  /* على الموبايل الشريط المفتوح درج فوق المحتوى من جهة البداية،
+     يقفل بالزر أو بمفتاح الهروب أو باختيار قسم، والمحتوى
+     وأزرار الطوارئ تحته ثابتة ما بتتزحزحش. */
+  body:not(.sidebar-closed) .sidebar{
+    position:fixed;top:76px;inset-inline-start:12px;z-index:60;
+    width:min(330px,calc(100vw - 24px));
+    max-height:calc(100dvh - 92px);overflow-y:auto;
+    background:rgba(255,255,255,.92);
+  }
+  body:not(.sidebar-closed) .layout{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .sidebar-toggle{transition:none}
+}
+
+
+/* ===== إضافة لافتات «لا للتدخين» — تُضاف في آخر site.css ===== */
+.banner-smoke{display:flex;align-items:center;gap:22px;margin:26px 0;padding:22px 26px;border-radius:22px;
+ background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(76,62,143,.12)}
+.banner-smoke .b-art{flex:0 0 132px;max-width:132px}
+.banner-smoke .b-art svg{width:100%;height:auto;display:block;pointer-events:none}
+.banner-smoke .b-txt strong{display:block;font-size:1.5rem;color:#4C3E8F;margin-bottom:6px}
+.banner-smoke .b-txt span{display:block;color:#262238;font-size:1rem;line-height:1.75}
+.banner-smoke.red{border-color:rgba(178,58,50,.35)}
+.banner-smoke.red .b-txt strong{color:#B23A32}
+.banner-wide{display:block;margin:26px 0;padding:18px;border-radius:22px;background:rgba(255,255,255,.5);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7)}
+.banner-wide svg{width:100%;height:auto;display:block}
+@media (max-width:640px){.banner-smoke{flex-direction:column;text-align:center;gap:12px;padding:18px}
+ .banner-smoke .b-art{flex:0 0 96px;max-width:96px}.banner-smoke .b-txt strong{font-size:1.25rem}}
+
+/* شرطا طه للتجميع (٧٤٣): فهرس طويل عمودان على الشاشة الكبيرة،
+   وبطاقة فيديو بعرض الحاوية ونسبة أبعاد ثابتة فلا تفيض على الجوال. */
+@media (min-width:861px){
+  .toc:has(>ol>li:nth-child(13)){max-width:none}
+  .toc:has(>ol>li:nth-child(13)) ol{columns:2;column-gap:44px}
+  .toc:has(>ol>li:nth-child(13)) li{break-inside:avoid}
+}
+.video-card{margin:26px 0;padding:18px;border-radius:22px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.video-card iframe{display:block;width:100%;max-width:100%;height:auto;
+  aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.video-card figcaption{margin-top:14px;line-height:1.85}
+
+/* ===== Rework 2026-12-31: no header/sidebar/section-end/prev-next, centred content ===== */
+.layout{display:block;max-width:1020px;margin:0 auto;padding:28px 22px 56px}
+main{max-width:980px;margin:0 auto;text-align:center}
+main .content,main section{text-align:center}
+main p,main li,main td,main th{text-align:right}
+main .lead,main h1,main h2,main h3{text-align:center}
+.topbar{display:flex;justify-content:center;gap:12px;margin:0 auto 20px;flex-wrap:wrap}
+.topbar a{padding:10px 26px;border-radius:999px;border:1px solid var(--primary-light);background:var(--glass-strong,#fff);font-weight:700;color:var(--primary);text-decoration:none}
+.topbar a:hover{background:var(--primary-soft)}
+.emergency-bar{justify-content:center}
+.hero{margin-inline:auto}
+.cards{justify-items:center}
+.toc{margin-inline:auto;text-align:right}
+.students-line{font-weight:700;color:var(--primary);text-align:center}
+.site-footer{text-align:center}
+.footer-inner{max-width:980px;margin:0 auto;text-align:center}
+.contact-icons{justify-content:center}
+@media (max-width:640px){.layout{padding:18px 14px 40px}}
+.read-progress{position:fixed;top:0;right:0;height:4px;width:0;background:var(--gold,#C08A2E);z-index:60}
+.reader-tools{position:fixed;bottom:14px;inset-inline:0;margin:auto;width:fit-content;max-width:94vw;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.92);border:1px solid var(--primary-light);border-radius:999px;padding:8px 12px;z-index:60;box-shadow:0 6px 24px rgba(38,34,56,.18)}
+.reader-tools button,.reader-tools input{font:inherit;border:1px solid var(--primary-light);border-radius:999px;padding:6px 14px;background:#fff;color:var(--primary);cursor:pointer}
+.rt-results{position:absolute;bottom:56px;right:12px;background:#fff;border:1px solid var(--primary-light);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.rt-results a{padding:6px 12px;border-radius:8px}
+@media print{.reader-tools,.read-progress,.topbar{display:none!important}}
+
+/* ===== 3D animations في الانتقالات — طلب محمد (٨٣٥) =====
+   انتقال بين الصفحات بقلبة ثلاثية الأبعاد، دخول الصفحة بميل
+   rotateX، ظهور الأقسام والبطاقات عند التمرير، وميل البطاقات
+   مع المؤشر. كلها تتلغي مع prefers-reduced-motion. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-3d-out .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-3d-in .45s cubic-bezier(.4,0,.2,1) both}
+@keyframes vt-3d-out{
+  from{opacity:1;transform:perspective(1400px) rotateY(0) translateZ(0)}
+  to{opacity:0;transform:perspective(1400px) rotateY(14deg) translateZ(-220px)}
+}
+@keyframes vt-3d-in{
+  from{opacity:0;transform:perspective(1400px) rotateY(-14deg) translateZ(-220px)}
+  to{opacity:1;transform:perspective(1400px) rotateY(0) translateZ(0)}
+}
+.layout{perspective:1400px}
+main{transform-origin:50% 0;animation:page-3d-in .65s cubic-bezier(.22,.8,.3,1) both}
+@keyframes page-3d-in{
+  from{opacity:0;transform:rotateX(9deg) translateY(34px) translateZ(-90px)}
+  to{opacity:1;transform:rotateX(0) translateY(0) translateZ(0)}
+}
+body.page-leaving main{animation:page-3d-out .28s ease-in both}
+@keyframes page-3d-out{
+  from{opacity:1;transform:rotateY(0) translateZ(0)}
+  to{opacity:0;transform:rotateY(-13deg) translateZ(-200px)}
+}
+/* ظهور الأقسام والبطاقات عند التمرير (يضيف site.js الصنفين) */
+.reveal-3d{opacity:0;transform:perspective(1100px) rotateX(13deg) translateY(42px) translateZ(-70px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal-3d.inview{opacity:1;transform:perspective(1100px) rotateX(0) translateY(0) translateZ(0)}
+/* ميل ثلاثي الأبعاد عند المرور */
+.cards{perspective:1100px}
+.card{transform-style:preserve-3d;will-change:transform;
+  transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease,background .35s ease}
+a.card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg) translateZ(14px);
+  box-shadow:0 18px 38px rgba(38,34,56,.20)}
+.card .icon{transform:translateZ(26px)}
+.card h3,.card p{transform:translateZ(16px)}
+.topbar a,.btn,.emergency-bar a{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,background .3s ease}
+.topbar a:hover,.btn:hover{transform:translateY(-3px) rotateX(9deg) translateZ(10px);
+  box-shadow:0 12px 24px rgba(38,34,56,.18);text-decoration:none}
+.emergency-bar a:hover{transform:translateY(-4px) rotateX(7deg) translateZ(10px);
+  box-shadow:0 14px 28px rgba(178,58,50,.22)}
+.hero .art{animation:hero-3d-float 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes hero-3d-float{
+  0%,100%{transform:perspective(1100px) rotateX(0) rotateY(0) translateY(0)}
+  50%{transform:perspective(1100px) rotateX(2.5deg) rotateY(-3deg) translateY(-8px)}
+}
+details{transition:transform .35s ease,box-shadow .35s ease}
+details[open]{transform:perspective(1100px) rotateX(.6deg);box-shadow:0 14px 30px rgba(38,34,56,.13)}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  main,.hero .art{animation:none}
+  body.page-leaving main{animation:none}
+  .reveal-3d{opacity:1;transform:none;transition:none}
+  .card,.topbar a,.btn,.emergency-bar a,details{transition:none}
+  a.card:hover,.topbar a:hover,.btn:hover,.emergency-bar a:hover{transform:none}
+}
+@media print{main{animation:none}.reveal-3d{opacity:1;transform:none}}
+
+/* ===== شريط تنقل زجاجي بمؤشر منزلق — طلب محمد (٨٣٩) =====
+   على طراز الفيديو: كبسولة زجاجية عائمة بحواف دائرية كبيرة
+   وضبابية خلفية، ومؤشر ملوّن ينزلق إلى الرابط الحالي أو
+   الذي يقف عليه المؤشر. يبنيه site.js في كل الصفحات ويحل
+   محل الشريط العلوي القديم؛ من غير جافاسكربت يبقى القديم. */
+.navbar{
+  position:sticky;top:14px;z-index:55;width:fit-content;max-width:100%;
+  margin:0 auto 24px;padding:8px;border-radius:60px;
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(15px) saturate(1.4);backdrop-filter:blur(15px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 15px 35px rgba(38,34,56,.18),inset 0 1px 0 rgba(255,255,255,.9);
+  overflow-x:auto;scrollbar-width:none;
+}
+.navbar::-webkit-scrollbar{display:none}
+.navbar ul{
+  position:relative;display:flex;gap:4px;list-style:none;margin:0;padding:0;
+  width:max-content;max-width:none;
+}
+.navbar li{position:relative;z-index:1}
+.navbar a{
+  display:block;padding:10px 22px;border-radius:60px;white-space:nowrap;
+  color:var(--primary);font-weight:700;font-size:1.02rem;line-height:1.5;
+  transition:color .35s ease;
+}
+.navbar a:hover{text-decoration:none}
+.navbar a.active,.navbar a:hover,.navbar a:focus-visible{color:#fff}
+.navbar .indicator{
+  position:absolute;top:0;bottom:0;z-index:0;border-radius:60px;
+  background:linear-gradient(135deg,var(--primary-light),var(--primary));
+  box-shadow:0 8px 20px rgba(76,62,143,.38),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:left .45s cubic-bezier(.22,.9,.3,1.15),width .45s cubic-bezier(.22,.9,.3,1.15),opacity .3s ease;
+  opacity:0;pointer-events:none;
+}
+@media (max-width:640px){
+  .navbar{top:8px;margin-bottom:18px;padding:6px}
+  .navbar a{padding:8px 16px;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .navbar .indicator{transition:none}
+  .navbar a{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .navbar{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media print{.navbar{display:none!important}}
