@@ -1445,3 +1445,40 @@ body{padding-top:72px}
 @media (min-width:1600px){
   .layout{max-width:1440px}
 }
+
+
+/* قاعدة محمد (١٠٥٠): ما فيش أي كلام يتكتب بخط أبيض،
+   والأسماء تحت «المطوِّر» بالعربي كما كتبها (١٠٤٨). */
+.site-footer .developer-name{color:#7E4A00}
+.site-footer .students-line{color:#0E3A5C}
+.btn-primary{background:#BFE0F5;color:#0B3556;border-color:#17517E}
+.btn-primary:hover{background:#A9D2F0;color:#0B3556}
+@media (prefers-color-scheme:dark){
+  .site-footer .developer-name{color:#7E4A00}
+  .site-footer .students-line{color:#0E3A5C}
+  .btn-primary{background:#BFE0F5;color:#0B3556;border-color:#17517E}
+  .btn-primary:hover{background:#A9D2F0;color:#0B3556}
+}
+
+/* عيوب شاكر (١٠٦٣) على الحي: جداول الموبايل، تباين رقم
+   الفوتر، تراكب زر الأقسام، واسم المطوِّر مخفي على الموبايل. */
+.footer-meta .hotline{color:#8F231B}
+.site-footer .developer-name{display:block}
+body{padding-bottom:96px}
+@media (prefers-color-scheme:dark){
+  .footer-meta .hotline{color:#8F231B}
+  .site-footer .developer-name{display:block}
+}
+@media (max-width:860px){
+  table{display:block;width:100%;max-width:100%;overflow-x:auto;
+    -webkit-overflow-scrolling:touch}
+  th,td{padding:8px 10px;overflow-wrap:anywhere}
+  .site-footer .developer-name{display:block}
+}
+
+/* ملاحظة فكري (١٠٦٩) وتكليف القائد (١٠٧٠): زر الأقسام على
+   الشاشات الكبيرة في الشريط العلوي المحجوز ويتحرك مع الصفحة،
+   فلا يغطي المحتوى أثناء التمرير. */
+@media (min-width:861px){
+  .sections-btn{position:absolute;top:12px}
+}
