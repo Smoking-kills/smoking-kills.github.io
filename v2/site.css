@@ -845,3 +845,188 @@ main p,main li{max-width:none}
 @media (max-width:860px){
   .fb-tabs{width:100%}
 }
+
+/* ============================================================
+   الهوية الجديدة — طلب محمد (٨٩٥، ٩١١): شكل الموقع وهويته
+   يتغيران تمامًا، وتأثيرات التيك توك والزجاج والثلاثي الأبعاد
+   تُلغى، ولا لون فاتح على فاتح ولا غامق على غامق (٨٩٦، ٩٠٢).
+   هوية مسطحة: أخضر غامق وحبر داكن على أبيض ورقي، حدود
+   واضحة، بلا تدرجات ولا شفافية ولا حركة.
+   قواعد الموقع القديم في التنظيم (٩٠٦): كل قسم في صفحة
+   مستقلة بلينك مفهوم (٩٠٩)، تنقل واحد واضح، طوارئ ظاهرة.
+   ============================================================ */
+:root{
+  --primary:#0B5D4E;--primary-light:#0B5D4E;--primary-soft:#E3F0EB;
+  --gold:#8A5200;--gold-soft:#FBF0DA;--gold-dark:#7A4800;
+  --text:#17211D;--muted:#3D4A44;--page:#F4F1E8;--card:#FFFFFF;
+  --border:#B9C4BE;--danger:#9E1B12;--danger-soft:#FBE9E7;
+  --ok:#0B5D4E;--ok-soft:#E3F0EB;--radius:14px;
+  --shadow:none;--shadow-lift:none;
+  --glass:#FFFFFF;--glass-strong:#FFFFFF;--glass-line:#B9C4BE;
+  --glass-edge:#B9C4BE;--glass-shadow:none;--glass-blur:none;
+}
+html{scroll-behavior:auto}
+body{background:var(--page);color:var(--text)}
+a{color:#0A4F42}
+:focus-visible{outline:3px solid #8A5200;outline-offset:2px}
+h1,h2,h3{color:#0B3D33}
+.lead,.card p,.stat .label,.footer-meta,.quiz-feedback{color:var(--muted)}
+/* إلغاء كل الحركة والتأثيرات */
+*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}
+.card,.card .icon,.card h3,.card p{transform:none!important}
+.reveal-3d{opacity:1!important}
+.site-header,.site-footer,.hero,.notice,.card,.toc,.faq details,.quiz-q,
+.stat,.sidebar,.sections-panel,.fb-tabs,.prev-next a,.myth-fact,.video-card{
+  background:var(--card);border:2px solid var(--border);box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.site-header{border-inline:0;border-top:0;border-bottom:3px solid #0B5D4E}
+.site-title{color:#0B3D33}
+.site-title small{color:var(--muted)}
+.developer-name{color:#7A4800}
+.sidebar a{color:var(--text)}
+.sidebar a:hover{background:var(--primary-soft)}
+.sidebar a.current{background:#0B5D4E;color:#FFFFFF;border-inline-start-color:#8A5200}
+/* البطل: أخضر غامق مصمت ونص أبيض */
+.hero{background:#0B3D33;border:3px solid #0B3D33;color:#FFFFFF;text-align:center}
+.hero h1{color:#FFFFFF}
+.hero p{color:#FFFFFF}
+.btn{border-radius:12px;border:2px solid #0B5D4E}
+.btn-primary{background:#FFFFFF;color:#0B3D33;border-color:#FFFFFF}
+.btn-primary:hover{background:#E3F0EB;color:#0B3D33}
+.hero .btn-ghost{background:transparent;color:#FFFFFF;border-color:#FFFFFF}
+.hero .btn-ghost:hover{background:#14532D;color:#FFFFFF}
+.btn-ghost{background:#FFFFFF;color:#0A4F42}
+.btn-ghost:hover{background:var(--primary-soft);color:#0A4F42}
+/* الطوارئ: أحمر غامق وكتابة بيضاء (٩٠٠) */
+.emergency-bar a{background:#8F1D12;color:#FFFFFF;border:2px solid #8F1D12;border-radius:12px;box-shadow:none}
+.emergency-bar a:hover{background:#70150D;color:#FFFFFF}
+.emergency-bar .num{color:#FFFFFF}
+/* البطاقات والأقسام */
+.card{color:var(--text)}
+a.card:hover{background:#FFFFFF;border-color:#0B5D4E;text-decoration:none}
+.card .icon{background:var(--primary-soft);border:2px solid var(--border)}
+.card h3{color:#0B3D33}
+.stat{border-top:6px solid #8A5200}
+.stat .value{color:#0B3D33}
+.notice{background:var(--primary-soft);border-inline-start:8px solid #0B5D4E;color:var(--text)}
+.notice-warn{background:var(--danger-soft);border-inline-start-color:#9E1B12}
+.notice-ok{background:var(--ok-soft);border-inline-start-color:#0B5D4E}
+.toc a{color:#0A4F42}
+.myth{background:var(--danger-soft)}
+.myth h3{color:#9E1B12}
+.fact{background:#FFFFFF}
+.fact h3{color:#0B5D4E}
+.faq summary{color:#0B3D33}
+.faq summary::after{color:#8A5200}
+.section-end{color:var(--muted)}
+.section-end::before,.section-end::after{color:#8A5200}
+.prev-next a{color:#0A4F42}
+.prev-next a:hover{background:var(--primary-soft);border-color:#0B5D4E}
+.quiz-opt{background:#FFFFFF;color:var(--text);border:2px solid var(--border)}
+.quiz-opt:hover:not(:disabled){background:var(--primary-soft);border-color:#0B5D4E}
+.quiz-opt.correct{background:var(--ok-soft);border-color:#0B5D4E;color:#0B3D33}
+.quiz-opt.wrong{background:var(--danger-soft);border-color:#9E1B12;color:#7A150D}
+.topbar a{background:#FFFFFF;color:#0A4F42;border:2px solid var(--border);border-radius:12px}
+.topbar a:hover{background:var(--primary-soft)}
+.students-line{color:#0B3D33}
+.read-progress{background:#8A5200}
+/* زر الأقسام ولوحته والتبويبات: مسطحة وواضحة التباين */
+.sections-btn{background:#0B5D4E;color:#FFFFFF;border:2px solid #0B3D33;border-radius:12px;box-shadow:none}
+.sections-btn:hover{background:#0A4F42;filter:none}
+.sections-panel h2{color:#0B3D33}
+.sections-panel a{color:var(--text)}
+.sections-panel a:hover{background:var(--primary-soft)}
+.sections-panel a.current{background:#0B5D4E;color:#FFFFFF;border-inline-start-color:#8A5200}
+.fb-tabs{background:#FFFFFF;border:2px solid var(--border);border-radius:12px;box-shadow:none}
+.fb-tabs a{color:#3D4A44;border-bottom:4px solid transparent}
+.fb-tabs a:hover{background:var(--primary-soft)}
+.fb-tabs a.active{color:#0B5D4E;border-bottom-color:#0B5D4E}
+@media (max-width:860px){
+  .fb-tabs{background:#FFFFFF}
+  .fb-tabs a{border-top:4px solid transparent;border-bottom:0}
+  .fb-tabs a.active{border-top-color:#0B5D4E}
+}
+/* التذييل: حبر داكن ونص أبيض */
+.site-footer{background:#17211D;border-top:4px solid #8A5200;color:#FFFFFF}
+.site-footer h2,.site-footer .students-line{color:#FFFFFF}
+.site-footer .developer-name{color:#F2C879}
+.footer-meta{color:#E8EDEA}
+.footer-meta .hotline{color:#FFB4A8}
+.contact-icons a{background:#FFFFFF;color:#0B3D33}
+.contact-icons a:hover{background:#E3F0EB;color:#0B3D33}
+/* البانرات المحذوفة لا تظهر حتى مع كاش قديم */
+.banner-wide,.banner-smoke,.navbar{display:none!important}
+/* جداول إن وجدت: نص داكن على أبيض ورأس أخضر غامق بأبيض */
+table{border-collapse:collapse;background:#FFFFFF;color:var(--text)}
+th{background:#0B3D33;color:#FFFFFF;padding:10px 14px}
+td{border:1px solid var(--border);padding:10px 14px}
+/* قسم تأثير المواد على الجسم */
+.body-lab{background:#FFFFFF;border:2px solid var(--border);border-radius:14px;padding:24px;margin:24px 0;text-align:start}
+.body-lab h2{margin-top:.4em}
+.substance-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.substance-btn{font:inherit;font-weight:800;cursor:pointer;background:#FFFFFF;color:#0B3D33;border:2px solid #0B5D4E;border-radius:999px;padding:10px 20px;line-height:1.5}
+.substance-btn:hover{background:var(--primary-soft)}
+.substance-btn.active{background:#0B5D4E;color:#FFFFFF}
+.organ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.organ-btn{font:inherit;cursor:pointer;text-align:start;background:#FFFFFF;color:var(--text);border:2px solid var(--border);border-radius:12px;padding:14px 16px;line-height:1.6}
+.organ-btn:hover{border-color:#0B5D4E;background:var(--primary-soft)}
+.organ-btn.active{border-color:#0B3D33;background:var(--primary-soft);box-shadow:inset 0 0 0 2px #0B3D33}
+.organ-name{display:block;font-weight:800;color:#0B3D33}
+.dots{display:inline-flex;gap:5px;margin-top:6px;vertical-align:middle}
+.dot{width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:2px solid #9E1B12;display:inline-block}
+.dot.on{background:#C0271A}
+.organ-detail{background:var(--gold-soft);border:2px solid #8A5200;border-radius:12px;padding:18px 22px;color:var(--text)}
+.organ-detail h3{margin-top:0;color:#5F3800}
+.organ-detail p{margin:0 0 .6em}
+.detail-sev{font-weight:800;color:#5F3800}
+.body-lab-note{color:var(--muted);margin-top:16px}
+@media (max-width:640px){
+  .body-lab{padding:16px}
+  .organ-grid{grid-template-columns:1fr 1fr}
+  .substance-btn{padding:8px 14px;font-size:.95rem}
+}
+/* الوضع الليلي: داكن صريح ونص فاتح صريح */
+@media (prefers-color-scheme:dark){
+  :root{
+    --primary:#7FD1B9;--primary-light:#7FD1B9;--primary-soft:#17352D;
+    --gold:#F2C879;--gold-soft:#3A2E14;--gold-dark:#F2C879;
+    --text:#F2F5F3;--muted:#C9D4CE;--page:#101613;--card:#1B2420;
+    --border:#46564E;--danger:#FFB4A8;--danger-soft:#3D1D18;
+    --ok:#7FD1B9;--ok-soft:#17352D;
+    --glass:#1B2420;--glass-strong:#1B2420;--glass-line:#46564E;
+  }
+  body{background:#101613;color:#F2F5F3}
+  a{color:#8FE3C8}
+  h1,h2,h3,.card h3,.faq summary,.sections-panel h2,.site-title{color:#EAF6F0}
+  .lead,.card p,.stat .label,.footer-meta,.quiz-feedback,.body-lab-note{color:#C9D4CE}
+  .site-header{background:#141B17;border-bottom-color:#7FD1B9}
+  .site-title small{color:#C9D4CE}
+  .developer-name{color:#F2C879}
+  .hero{background:#0B3D33;border-color:#7FD1B9;color:#FFFFFF}
+  .card,.toc,.faq details,.quiz-q,.stat,.sidebar,.sections-panel,.fb-tabs,
+  .prev-next a,.myth-fact,.video-card,.body-lab{background:#1B2420;border-color:#46564E;color:#F2F5F3}
+  a.card:hover{background:#1B2420;border-color:#7FD1B9}
+  .card .icon{background:#17352D;border-color:#46564E}
+  .notice{background:#17352D;color:#F2F5F3}
+  .notice-warn{background:#3D1D18}
+  .myth{background:#3D1D18}.myth h3{color:#FFB4A8}
+  .fact{background:#1B2420}.fact h3{color:#7FD1B9}
+  .topbar a,.btn-ghost,.quiz-opt,.substance-btn,.organ-btn{background:#1B2420;color:#EAF6F0;border-color:#46564E}
+  .substance-btn{border-color:#7FD1B9;color:#EAF6F0}
+  .substance-btn.active{background:#0B5D4E;color:#FFFFFF}
+  .organ-name{color:#EAF6F0}
+  .organ-btn.active{background:#17352D;border-color:#7FD1B9;box-shadow:inset 0 0 0 2px #7FD1B9}
+  .organ-detail{background:#3A2E14;border-color:#F2C879;color:#FFF6E0}
+  .organ-detail h3,.detail-sev{color:#F2C879}
+  .fb-tabs a{color:#C9D4CE}
+  .fb-tabs a.active{color:#7FD1B9;border-bottom-color:#7FD1B9}
+  @media (max-width:860px){.fb-tabs a.active{border-top-color:#7FD1B9}}
+  .sections-panel a{color:#F2F5F3}
+  .sections-panel a.current,.sidebar a.current{background:#0B5D4E;color:#FFFFFF}
+  .prev-next a{color:#8FE3C8}
+  .students-line{color:#EAF6F0}
+  table{background:#1B2420;color:#F2F5F3}
+  td{border-color:#46564E}
+}
+@media print{.sections-btn,.sections-panel,.fb-tabs,.topbar{display:none!important}body{padding-bottom:0;background:#FFFFFF;color:#000000}}

@@ -87,151 +87,9 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
 });
 })();
 
-/* 3D animations في الانتقالات — طلب محمد (٨٣٥):
-   ظهور الأقسام والبطاقات بميل ثلاثي الأبعاد عند التمرير،
-   ميل البطاقة مع المؤشر، وقلبة خروج قبل الانتقال لصفحة داخلية.
-   روابط الهاتف والروابط الخارجية والمرساة لا تتأخر أبدًا. */
-(function () {
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) { return; }
+/* تأثيرات ثلاثية الأبعاد أزيلت بطلب محمد (٨٩٥). */
 
-  /* ظهور عند التمرير، بتأخير متدرج داخل كل مجموعة */
-  var targets = document.querySelectorAll(
-    "main section, main .card, main .emergency-bar a, main details, main .banner-smoke, main .video-card"
-  );
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("inview");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    targets.forEach(function (el, i) {
-      el.classList.add("reveal-3d");
-      el.style.setProperty("--reveal-delay", ((i % 4) * 70) + "ms");
-      io.observe(el);
-    });
-  }
-
-  /* ميل البطاقة مع المؤشر (أجهزة بمؤشر دقيق فقط) */
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll("a.card").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          "translateY(-6px) rotateX(" + (-y * 10).toFixed(2) + "deg) rotateY(" +
-          (x * 12).toFixed(2) + "deg) translateZ(14px)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  /* قلبة خروج ثلاثية الأبعاد قبل الانتقال الداخلي */
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
-        e.shiftKey || e.altKey) { return; }
-    var a = e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || a.target === "_blank" || a.hasAttribute("download")) { return; }
-    var url;
-    try { url = new URL(a.href, location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) { return; }        /* خارجي وهاتف: فورًا */
-    if (url.pathname === location.pathname && url.hash) { return; } /* مرساة */
-    if (url.href === location.href) { return; }
-    e.preventDefault();
-    document.body.classList.add("page-leaving");
-    setTimeout(function () { location.href = url.href; }, 270);
-  });
-  /* الرجوع من ذاكرة المتصفح: أعد الصفحة لوضعها الطبيعي */
-  window.addEventListener("pageshow", function () {
-    document.body.classList.remove("page-leaving");
-  });
-})();
-
-/* شريط تنقل زجاجي بمؤشر منزلق — طلب محمد (٨٣٩):
-   يبني الشريط في أول المحتوى ويخفي الشريط العلوي القديم،
-   والمؤشر ينزلق للرابط الحالي ويرجع إليه بعد المرور. */
-(function () {
-  "use strict";
-  var main = document.querySelector("main");
-  if (!main) { return; }
-  var css = document.querySelector('link[rel="stylesheet"]');
-  var base = css ? css.getAttribute("href").replace("site.css", "") : "";
-  var items = [
-    ["الرئيسية", base + "./"],
-    ["كل الأقسام", base + "./#sections"],
-    ["مخاطر التدخين", base + "smoking-risks/"],
-    ["الوقاية", base + "prevention/"],
-    ["القانون", base + "law/"],
-    ["الطوارئ", base + "emergency/"],
-    ["أسئلة شائعة", base + "faq/"]
-  ];
-  var nav = document.createElement("nav");
-  nav.className = "navbar";
-  nav.setAttribute("aria-label", "التنقل الرئيسي");
-  var ul = document.createElement("ul");
-  var indicator = document.createElement("div");
-  indicator.className = "indicator";
-  indicator.setAttribute("aria-hidden", "true");
-  ul.appendChild(indicator);
-  var here = location.pathname;
-  var links = items.map(function (it) {
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.textContent = it[0];
-    a.href = it[1];
-    li.appendChild(a);
-    ul.appendChild(li);
-    return a;
-  });
-  nav.appendChild(ul);
-  var topbar = main.querySelector(".topbar");
-  if (topbar) { topbar.replaceWith(nav); } else { main.insertBefore(nav, main.firstChild); }
-
-  function currentLink() {
-    var found = null;
-    links.forEach(function (a) {
-      var u = new URL(a.href);
-      if (u.hash) { return; }
-      var p = u.pathname;
-      if (p === here || (p.endsWith("/") && here === p + "index.html")) { found = a; }
-    });
-    /* الرئيسية وأقسامها على نفس المسار: الرئيسية هي الحالية */
-    return found || links[0];
-  }
-  var current = currentLink();
-  current.classList.add("active");
-  current.setAttribute("aria-current", "page");
-  function move(a) {
-    /* حساب بالمستطيلات الفعلية لا offsetLeft: في RTL ومع تمرير
-       الشريط كان المؤشر ينزاح عن النص ويقصّه (صورة محمد ٨٦٧). */
-    var ur = ul.getBoundingClientRect();
-    var ar = a.getBoundingClientRect();
-    indicator.style.left = (ar.left - ur.left) + "px";
-    indicator.style.width = ar.width + "px";
-    indicator.style.opacity = "1";
-    links.forEach(function (x) { x.classList.toggle("active", x === a); });
-  }
-  function rest() { move(current); }
-  links.forEach(function (a) {
-    a.addEventListener("mouseenter", function () { move(a); });
-    a.addEventListener("focus", function () { move(a); });
-    a.addEventListener("mouseleave", rest);
-    a.addEventListener("blur", rest);
-  });
-  window.addEventListener("resize", rest);
-  window.addEventListener("load", rest);
-  nav.addEventListener("scroll", rest, { passive: true });
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(rest); }
-  requestAnimationFrame(rest);
-  setTimeout(rest, 350);
-})();
+/* شريط الحبوب المكرر أزيل بطلب محمد (٩٠٠)؛ تبقى التبويبات وزر الأقسام. */
 
 /* إصلاحات محمد (٨٤٩) + تبويبات فيسبوك (٨٥٠):
    زر «☰ الأقسام» ثابت يفتح قائمة كل الأقسام من أي مكان،
@@ -242,7 +100,7 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
   var css = document.querySelector('link[rel="stylesheet"]');
   var base = css ? css.getAttribute("href").replace("site.css", "") : "";
   var path = location.pathname;
-  var isHome = /(^|\/)(index\.html)?$/.test(path) && !/\/(smoking-risks|passive-vaping|drugs|addiction|causes|prevention|treatment|family-school|law|myths|student-guide|anti-drug-achievements|fund-achievements|emergency|faq|glossary|thanks)\//.test(path);
+  var isHome = /(^|\/)(index\.html)?$/.test(path) && !/\/(smoking-risks|passive-vaping|drugs|body-effects|addiction|causes|prevention|treatment|family-school|law|myths|student-guide|anti-drug-achievements|fund-achievements|emergency|faq|glossary|thanks)\//.test(path);
   if (isHome) { document.body.classList.add("page-home"); }
   if (/\/emergency(\/|\.html|$)/.test(path)) { document.body.classList.add("page-emergency"); }
 
@@ -257,7 +115,7 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
     }
   });
 
-  var sections = [["الرئيسية",""],["مخاطر التدخين","smoking-risks/"],["التدخين السلبي والإلكترونية","passive-vaping/"],["أنواع المخدرات","drugs/"],["مراحل الإدمان وعلاماته","addiction/"],["أسباب الوقوع","causes/"],["الوقاية ومهارات الرفض","prevention/"],["العلاج والانتكاسة","treatment/"],["الأسرة والمدرسة","family-school/"],["القانون والعقوبات","law/"],["خرافات وحقائق","myths/"],["دليل الطالب","student-guide/"],["إنجازات الإدارة العامة لمكافحة المخدرات","anti-drug-achievements/"],["إنجازات صندوق مكافحة وعلاج الإدمان","fund-achievements/"],["الطوارئ والتبليغ","emergency/"],["أسئلة شائعة","faq/"],["معجم المصطلحات","glossary/"],["شكر وتقدير","thanks/"]];
+  var sections = [["الرئيسية",""],["مخاطر التدخين","smoking-risks/"],["التدخين السلبي والإلكترونية","passive-vaping/"],["أنواع المخدرات","drugs/"],["تأثير المواد على الجسم","body-effects/"],["مراحل الإدمان وعلاماته","addiction/"],["أسباب الوقوع","causes/"],["الوقاية ومهارات الرفض","prevention/"],["العلاج والانتكاسة","treatment/"],["الأسرة والمدرسة","family-school/"],["القانون والعقوبات","law/"],["خرافات وحقائق","myths/"],["دليل الطالب","student-guide/"],["إنجازات الإدارة العامة لمكافحة المخدرات","anti-drug-achievements/"],["إنجازات صندوق مكافحة وعلاج الإدمان","fund-achievements/"],["الطوارئ والتبليغ","emergency/"],["أسئلة شائعة","faq/"],["معجم المصطلحات","glossary/"],["شكر وتقدير","thanks/"]];
 
   /* زر الأقسام الثابت + لوحة كل الأقسام */
   var btn = document.createElement("button");
@@ -312,6 +170,7 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
     ["الرئيسية", base + "./", icons.home, isHome],
     ["الأقسام", base + "./#sections", icons.grid, false],
     ["المخاطر", base + "smoking-risks/", icons.alert, path.indexOf("/smoking-risks") >= 0],
+    ["جسمك", base + "body-effects/", icons.shield, path.indexOf("/body-effects") >= 0],
     ["الوقاية", base + "prevention/", icons.shield, path.indexOf("/prevention") >= 0],
     ["القانون", base + "law/", icons.scale, path.indexOf("/law") >= 0],
     ["الطوارئ", base + "emergency/", icons.phone, /\/emergency(\/|\.html|$)/.test(path)],
