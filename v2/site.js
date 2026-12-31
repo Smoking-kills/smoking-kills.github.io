@@ -63,39 +63,14 @@
   apply();
 })();
 
-/* أدوات قراءة: تقدم، خط، نسخ رابط، طباعة، مفضلة، بحث في الأقسام، عودة لأعلى */
+/* شريط تقدم القراءة الرفيع أعلى الصفحة فقط.
+   الشريط العائم السفلي (بحث/خط/نسخ/طباعة/مفضلة/أعلى) أزيل
+   بطلب محمد (٨٥٢) من كل الصفحات. */
 (function(){
 "use strict";
-var sections=[["الرئيسية",""],["مخاطر التدخين","smoking-risks/"],["التدخين السلبي والإلكترونية","passive-vaping/"],["أنواع المخدرات","drugs/"],["مراحل الإدمان وعلاماته","addiction/"],["أسباب الوقوع","causes/"],["الوقاية ومهارات الرفض","prevention/"],["العلاج والانتكاسة","treatment/"],["الأسرة والمدرسة","family-school/"],["القانون والعقوبات","law/"],["خرافات وحقائق","myths/"],["دليل الطالب","student-guide/"],["إنجازات الإدارة العامة لمكافحة المخدرات","anti-drug-achievements/"],["إنجازات صندوق مكافحة وعلاج الإدمان","fund-achievements/"],["الطوارئ والتبليغ","emergency/"],["أسئلة شائعة","faq/"],["معجم المصطلحات","glossary/"],["شكر وتقدير","thanks/"]];
-var base=location.pathname.indexOf("/v2/")>=0?"/v2/":(document.querySelector('link[rel="stylesheet"]')||{}).getAttribute?document.querySelector('link[rel="stylesheet"]').getAttribute("href").replace("site.css",""):"";
-var bar=document.createElement("div");bar.className="reader-tools";
-bar.innerHTML='<input type="search" class="rt-search" placeholder="ابحث في الأقسام" aria-label="ابحث في الأقسام"><div class="rt-results" hidden></div>'
-+'<button type="button" data-a="bigger" aria-label="تكبير الخط">أ+</button><button type="button" data-a="smaller" aria-label="تصغير الخط">أ−</button>'
-+'<button type="button" data-a="copy">نسخ رابط الموضوع</button><button type="button" data-a="print">طباعة</button>'
-+'<button type="button" data-a="fav">المفضلة ☆</button><button type="button" data-a="top">لأعلى ↑</button>';
 var prog=document.createElement("div");prog.className="read-progress";
-document.body.appendChild(prog);document.body.appendChild(bar);
+document.body.appendChild(prog);
 addEventListener("scroll",function(){var h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+"%";},{passive:true});
-var size=parseFloat(localStorage.getItem("font-size")||"100");
-function apply(){document.documentElement.style.fontSize=size+"%";localStorage.setItem("font-size",size);}
-apply();
-var favs=[];try{favs=JSON.parse(localStorage.getItem("favs")||"[]");}catch(e){}
-function favLabel(){bar.querySelector('[data-a="fav"]').textContent="المفضلة "+(favs.indexOf(location.pathname)>=0?"★":"☆");}
-favLabel();
-bar.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.getAttribute("data-a");if(!a)return;
- if(a==="bigger"){size=Math.min(140,size+10);apply();}
- if(a==="smaller"){size=Math.max(80,size-10);apply();}
- if(a==="print")print();
- if(a==="top")scrollTo({top:0,behavior:"smooth"});
- if(a==="copy"&&navigator.clipboard)navigator.clipboard.writeText(location.href);
- if(a==="fav"){var i=favs.indexOf(location.pathname);if(i>=0)favs.splice(i,1);else favs.push(location.pathname);localStorage.setItem("favs",JSON.stringify(favs));favLabel();}
-});
-var input=bar.querySelector(".rt-search"),res=bar.querySelector(".rt-results");
-input.addEventListener("input",function(){var q=input.value.trim();res.innerHTML="";
- if(!q){res.hidden=true;return;}
- sections.filter(function(s){return s[0].indexOf(q)>=0;}).forEach(function(s){
-  var a=document.createElement("a");a.textContent=s[0];a.href=base+s[1];res.appendChild(a);});
- res.hidden=!res.children.length;});
 })();
 
 /* صفحة المخدرات: ملخص ظاهر وتفاصيل كل مادة تُفتح بالضغط */
@@ -234,8 +209,12 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
   current.classList.add("active");
   current.setAttribute("aria-current", "page");
   function move(a) {
-    indicator.style.left = a.offsetLeft + "px";
-    indicator.style.width = a.offsetWidth + "px";
+    /* حساب بالمستطيلات الفعلية لا offsetLeft: في RTL ومع تمرير
+       الشريط كان المؤشر ينزاح عن النص ويقصّه (صورة محمد ٨٦٧). */
+    var ur = ul.getBoundingClientRect();
+    var ar = a.getBoundingClientRect();
+    indicator.style.left = (ar.left - ur.left) + "px";
+    indicator.style.width = ar.width + "px";
     indicator.style.opacity = "1";
     links.forEach(function (x) { x.classList.toggle("active", x === a); });
   }
@@ -247,6 +226,115 @@ document.querySelectorAll("main h2[id^='part-']").forEach(function(h2){
     a.addEventListener("blur", rest);
   });
   window.addEventListener("resize", rest);
+  window.addEventListener("load", rest);
+  nav.addEventListener("scroll", rest, { passive: true });
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(rest); }
   requestAnimationFrame(rest);
+  setTimeout(rest, 350);
+})();
+
+/* إصلاحات محمد (٨٤٩) + تبويبات فيسبوك (٨٥٠):
+   زر «☰ الأقسام» ثابت يفتح قائمة كل الأقسام من أي مكان،
+   شريط تبويبات بأيقونات على طراز فيسبوك، وصف ناقص لكروت
+   الطوارئ، وعلامة صفحة الرئيسية/الطوارئ لشريط الطوارئ المضغوط. */
+(function () {
+  "use strict";
+  var css = document.querySelector('link[rel="stylesheet"]');
+  var base = css ? css.getAttribute("href").replace("site.css", "") : "";
+  var path = location.pathname;
+  var isHome = /(^|\/)(index\.html)?$/.test(path) && !/\/(smoking-risks|passive-vaping|drugs|addiction|causes|prevention|treatment|family-school|law|myths|student-guide|anti-drug-achievements|fund-achievements|emergency|faq|glossary|thanks)\//.test(path);
+  if (isHome) { document.body.classList.add("page-home"); }
+  if (/\/emergency(\/|\.html|$)/.test(path)) { document.body.classList.add("page-emergency"); }
+
+  /* وصف موحّد لكروت الطوارئ + اسم قصير للشريط المضغوط */
+  var desc = {"tel:123":"في حالة الطوارئ","tel:122":"للتبليغ","tel:115":"الإبلاغ عن الترويج"};
+  var short = {"tel:16023":"الخط الساخن","tel:123":"الإسعاف","tel:122":"النجدة","tel:115":"الأمن العام"};
+  document.querySelectorAll(".emergency-bar a").forEach(function (a) {
+    var href = a.getAttribute("href");
+    if (short[href]) { a.setAttribute("data-short", short[href]); }
+    if (desc[href] && a.textContent.indexOf(desc[href]) < 0) {
+      a.appendChild(document.createTextNode(desc[href]));
+    }
+  });
+
+  var sections = [["الرئيسية",""],["مخاطر التدخين","smoking-risks/"],["التدخين السلبي والإلكترونية","passive-vaping/"],["أنواع المخدرات","drugs/"],["مراحل الإدمان وعلاماته","addiction/"],["أسباب الوقوع","causes/"],["الوقاية ومهارات الرفض","prevention/"],["العلاج والانتكاسة","treatment/"],["الأسرة والمدرسة","family-school/"],["القانون والعقوبات","law/"],["خرافات وحقائق","myths/"],["دليل الطالب","student-guide/"],["إنجازات الإدارة العامة لمكافحة المخدرات","anti-drug-achievements/"],["إنجازات صندوق مكافحة وعلاج الإدمان","fund-achievements/"],["الطوارئ والتبليغ","emergency/"],["أسئلة شائعة","faq/"],["معجم المصطلحات","glossary/"],["شكر وتقدير","thanks/"]];
+
+  /* زر الأقسام الثابت + لوحة كل الأقسام */
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "sections-btn";
+  btn.textContent = "☰ الأقسام";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "sections-panel");
+  var panel = document.createElement("nav");
+  panel.className = "sections-panel";
+  panel.id = "sections-panel";
+  panel.setAttribute("aria-label", "كل الأقسام");
+  panel.hidden = true;
+  var h = document.createElement("h2");
+  h.textContent = "أقسام الموقع";
+  panel.appendChild(h);
+  sections.forEach(function (s) {
+    var a = document.createElement("a");
+    a.textContent = s[0];
+    a.href = base + (s[1] || "./");
+    if (s[1] && path.indexOf("/" + s[1]) >= 0) { a.className = "current"; a.setAttribute("aria-current", "page"); }
+    panel.appendChild(a);
+  });
+  var header = document.querySelector(".header-inner");
+  if (header) { header.insertBefore(btn, header.firstChild); btn.classList.add("in-header"); }
+  else { document.body.appendChild(btn); }
+  document.body.appendChild(panel);
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("sections-open", open);
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !panel.contains(e.target)) { setOpen(false); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); }
+  });
+
+  /* تبويبات على طراز فيسبوك: أيقونة فوق الاسم وخط أزرق تحت الحالي */
+  var icons = {
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2z"/><rect x="11" y="10" width="2" height="6"/><circle cx="12" cy="18" r="1.2"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v7c0 5-3.5 8.5-8 10C7.5 20.5 4 17 4 12V5z"/></svg>',
+    scale: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M12 6 5 6m7 0 7 0M5 6l-3 7a4 4 0 0 0 6 0zM19 6l-3 7a4 4 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 6-3 2a13 13 0 0 0 5 5l2-3 6 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+    help: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="17" r="1.3" fill="#fff"/></svg>'
+  };
+  var tabs = [
+    ["الرئيسية", base + "./", icons.home, isHome],
+    ["الأقسام", base + "./#sections", icons.grid, false],
+    ["المخاطر", base + "smoking-risks/", icons.alert, path.indexOf("/smoking-risks") >= 0],
+    ["الوقاية", base + "prevention/", icons.shield, path.indexOf("/prevention") >= 0],
+    ["القانون", base + "law/", icons.scale, path.indexOf("/law") >= 0],
+    ["الطوارئ", base + "emergency/", icons.phone, /\/emergency(\/|\.html|$)/.test(path)],
+    ["أسئلة", base + "faq/", icons.help, path.indexOf("/faq") >= 0]
+  ];
+  var bar = document.createElement("nav");
+  bar.className = "fb-tabs";
+  bar.setAttribute("aria-label", "تبويبات الأقسام");
+  tabs.forEach(function (t) {
+    var a = document.createElement("a");
+    a.href = t[1];
+    a.innerHTML = t[2] + "<span></span>";
+    a.querySelector("span").textContent = t[0];
+    if (t[3]) { a.className = "active"; a.setAttribute("aria-current", "page"); }
+    bar.appendChild(a);
+  });
+  var main = document.querySelector("main");
+  if (main) {
+    var nav = main.querySelector(".navbar, .topbar");
+    if (nav && nav.nextSibling) { main.insertBefore(bar, nav.nextSibling); }
+    else if (nav) { main.appendChild(bar); }
+    else { main.insertBefore(bar, main.firstChild); }
+  } else {
+    document.body.appendChild(bar);
+  }
 })();
