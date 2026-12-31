@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>تأثير المواد على الجسم | جماعة مناهضة التدخين والمخدرات</title>
 <meta name="description" content="قسم تفاعلي: اختر المادة — سجائر أو شيشة أو حشيش بأنواعه أو غيرها — وشاهد تأثيرها في كل عضو من أعضاء الجسم.">
 <link rel="stylesheet" href="../site.css">
@@ -25,12 +25,18 @@
     </section>
 
     <section class="body-lab" aria-label="مختبر تأثير المواد على الجسم">
-      <h2>١ — اختر المادة</h2>
-      <div class="substance-row" id="substance-row" role="group" aria-label="اختيار المادة"></div>
-      <h2>٢ — اختر العضو</h2>
-      <div class="organ-grid" id="organ-grid" role="group" aria-label="اختيار العضو"></div>
-      <div class="organ-stage" id="organ-stage" aria-hidden="true"></div>
-      <div class="organ-detail" id="organ-detail" aria-live="polite"></div>
+      <div class="lab-grid">
+        <div class="lab-controls">
+          <h2>١ — اختر المادة</h2>
+          <div class="substance-row" id="substance-row" role="group" aria-label="اختيار المادة"></div>
+          <h2>٢ — اختر العضو</h2>
+          <div class="organ-grid" id="organ-grid" role="group" aria-label="اختيار العضو"></div>
+        </div>
+        <div class="lab-stage-wrap">
+          <div class="organ-stage" id="organ-stage" aria-hidden="true"></div>
+          <div class="organ-detail" id="organ-detail" aria-live="polite"></div>
+        </div>
+      </div>
       <p class="body-lab-note">هذه المعلومات توعوية عامة ولا تغني عن الطبيب. إذا كنت أنت أو من تعرف في خطر، اتصل بالخط الساخن لعلاج الإدمان <a href="tel:16023">16023</a> مجانًا وبسرية، أو بالإسعاف <a href="tel:123">123</a> في الطوارئ.</p>
     </section>
 
