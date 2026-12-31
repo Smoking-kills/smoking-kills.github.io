@@ -1,0 +1,274 @@
+/* ============================================================
+   جماعة مناهضة التدخين والمخدرات — نظام التصميم الفاتح الهادئ
+   ملف مشترك لكل صفحات /v2/ — لا يُعدَّل داخل الصفحات نفسها.
+   الألوان معتمدة من رسوم سالم (النسخة الثالثة).
+   ============================================================ */
+:root{
+  --primary:#4C3E8F;        /* اللون الأساسي */
+  --primary-light:#8F86C8;  /* الفاتح منه */
+  --primary-soft:#EFF1F9;   /* خلفية الدوائر والبطاقات الخفيفة */
+  --gold:#C08A2E;           /* الذهبي */
+  --gold-soft:#F7F2E6;
+  --text:#262238;           /* لون النص */
+  --muted:#5B5670;
+  --page:#FBF9F4;           /* خلفية الصفحة */
+  --card:#FFFFFF;
+  --border:#CFC6E8;
+  --gold-dark:#9A6B1E;
+  --danger:#B23A32;
+  --danger-soft:#FBEEEc;
+  --ok:#2E7D5B;
+  --ok-soft:#EAF4EF;
+  --radius:16px;
+  --shadow:0 2px 10px rgba(38,34,56,.07);
+  --shadow-lift:0 6px 22px rgba(38,34,56,.12);
+  --font:"Segoe UI",Tahoma,"Noto Kufi Arabic","Cairo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--page);color:var(--text);
+  font-family:var(--font);font-size:18px;line-height:1.9;
+  -webkit-user-select:none;user-select:none;
+}
+img,svg{max-width:100%;height:auto;-webkit-user-drag:none}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px;border-radius:6px}
+
+/* ---------- الترويسة ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(251,249,244,.96);
+  border-bottom:2px solid var(--border);
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.site-title{font-size:1.15rem;font-weight:800;color:var(--primary);margin:0;line-height:1.5}
+.site-title small{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+.developer-name{font-weight:700;color:var(--gold-dark);white-space:nowrap}
+
+/* ---------- التخطيط: أقسام على اليمين في عمود واحد ---------- */
+.layout{
+  max-width:1240px;margin:0 auto;padding:24px 20px 40px;
+  display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:start;
+}
+.sidebar{
+  position:sticky;top:84px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;
+}
+.sidebar h2{font-size:1rem;margin:2px 6px 10px;color:var(--primary)}
+.sidebar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sidebar a{
+  display:block;padding:8px 12px;border-radius:10px;color:var(--text);
+  font-size:.98rem;line-height:1.6;border-inline-start:4px solid transparent;
+}
+.sidebar a:hover{background:var(--primary-soft);text-decoration:none}
+.sidebar a.current{
+  background:var(--primary-soft);color:var(--primary);font-weight:800;
+  border-inline-start-color:var(--gold);
+}
+main{min-width:0}
+.content{max-width:64ch}            /* سطر قصير مريح، بلا تبرير */
+.content p{text-align:start;margin:0 0 1em}
+h1{font-size:2rem;line-height:1.5;color:var(--primary);margin:.2em 0 .5em}
+h2{font-size:1.45rem;line-height:1.6;color:var(--primary);margin:1.4em 0 .5em}
+h3{font-size:1.15rem;line-height:1.6;margin:1.2em 0 .4em}
+.lead{font-size:1.12rem;color:var(--muted)}
+
+/* ---------- البطل المصغّر ---------- */
+.hero{
+  background:linear-gradient(135deg,var(--primary-soft),var(--gold-soft));
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 28px;margin-bottom:24px;box-shadow:var(--shadow);
+}
+.hero .hero-banner{display:block;margin:0 auto 14px;max-width:560px;max-height:200px;width:100%}
+.hero h1{margin-top:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-weight:800;
+  font-size:1.05rem;line-height:1.6;border:2px solid var(--primary);
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#3D3173;text-decoration:none}
+.btn-ghost{background:transparent;color:var(--primary)}
+.btn-ghost:hover{background:var(--primary-soft);text-decoration:none}
+
+/* ---------- أزرار الطوارئ الكبيرة في الأعلى ---------- */
+.emergency-bar{
+  display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px;
+}
+.emergency-bar a{
+  flex:1 1 200px;text-align:center;background:var(--danger);color:#fff;
+  font-weight:800;font-size:1.15rem;padding:16px 12px;border-radius:var(--radius);
+  box-shadow:var(--shadow);line-height:1.6;
+}
+.emergency-bar a:hover{background:#962E28;text-decoration:none}
+.emergency-bar .num{display:block;font-size:1.6rem;letter-spacing:1px;direction:ltr}
+
+/* ---------- البطاقات ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:20px 0}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;display:block;color:var(--text);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);text-decoration:none}
+.card .icon{
+  width:112px;height:112px;border-radius:50%;background:var(--primary-soft);
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden;
+}
+.card .icon img,.card .icon svg{width:100%;height:100%;object-fit:cover}
+.card h3{margin:0 0 6px;color:var(--primary)}
+.card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.8}
+.stat{
+  background:var(--card);border:1px solid var(--border);border-top:5px solid var(--gold);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;text-align:center;
+}
+.stat .value{font-size:2rem;font-weight:800;color:var(--primary);line-height:1.4}
+.stat .label{color:var(--muted);font-size:.95rem}
+.notice{
+  border-radius:var(--radius);padding:16px 20px;margin:18px 0;
+  border:1px solid var(--border);border-inline-start:6px solid var(--primary-light);
+  background:var(--primary-soft);
+}
+.notice-warn{background:var(--danger-soft);border-inline-start-color:var(--danger)}
+.notice-ok{background:var(--ok-soft);border-inline-start-color:var(--ok)}
+
+/* ---------- فهرس داخلي للصفحات الطويلة ---------- */
+.toc{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 22px;margin:0 0 24px;
+}
+.toc h2{margin:0 0 8px;font-size:1.05rem}
+.toc ol{margin:0;padding-inline-start:1.4em}
+.toc li{margin:4px 0}
+
+/* ---------- خرافة وحقيقة بلونين ---------- */
+.myth-fact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.myth,.fact{border-radius:var(--radius);padding:18px 20px;border:1px solid var(--border)}
+.myth{background:var(--danger-soft)}
+.fact{background:var(--ok-soft)}
+.myth h3{color:var(--danger);margin-top:0}
+.fact h3{color:var(--ok);margin-top:0}
+
+/* ---------- أكورديون الأسئلة الشائعة ---------- */
+.faq details{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin:0 0 12px;padding:0 20px;
+}
+.faq summary{
+  cursor:pointer;font-weight:800;color:var(--primary);padding:16px 0;list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;color:var(--gold);font-size:1.3rem;line-height:1.4}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:16px;margin:0}
+
+/* ---------- نهاية القسم والتنقل ---------- */
+.section-end{
+  text-align:center;color:var(--muted);font-weight:700;margin:36px 0 18px;
+}
+.section-end::before,.section-end::after{content:" — ";color:var(--gold)}
+.prev-next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.prev-next a{
+  flex:1 1 220px;text-align:center;background:var(--card);border:2px solid var(--border);
+  border-radius:var(--radius);padding:14px;font-weight:800;color:var(--primary);
+}
+.prev-next a:hover{border-color:var(--primary-light);background:var(--primary-soft);text-decoration:none}
+
+/* ---------- التذييل ---------- */
+.site-footer{
+  border-top:2px solid var(--border);background:var(--card);margin-top:20px;
+}
+.footer-inner{max-width:1240px;margin:0 auto;padding:28px 20px;text-align:center}
+.footer-inner h2{font-size:1.1rem;margin:0 0 12px}
+.contact-icons{display:flex;justify-content:center;gap:16px;margin:0 0 18px}
+.contact-icons a{
+  width:52px;height:52px;border-radius:50%;background:var(--primary-soft);
+  display:flex;align-items:center;justify-content:center;color:var(--primary);
+}
+.contact-icons a:hover{background:var(--primary);color:#fff}
+.contact-icons svg{width:26px;height:26px;fill:currentColor}
+.footer-meta{color:var(--muted);font-size:.95rem;line-height:1.9}
+.footer-meta .hotline{font-weight:800;color:var(--danger);direction:ltr;unicode-bidi:embed}
+
+/* ---------- الجوال ---------- */
+@media (max-width:860px){
+  body{font-size:17px}
+  .layout{grid-template-columns:1fr;padding:16px 14px 32px}
+  .sidebar{position:static;order:2}
+  .myth-fact{grid-template-columns:1fr}
+  h1{font-size:1.6rem}
+  .hero{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+}
+
+/* ============================================================
+   إضافات مراجعة الفريق — ٣١ ديسمبر ٢٠٢٦
+   شريط طوارئ مضغوط · عرض الفهرس · حدّ ارتفاع الرسومات ·
+   ستايل صفحة الاختبار · كارت واحد لكل زوج خرافة/حقيقة
+   ============================================================ */
+
+/* ---------- شريط الطوارئ: صف واحد على الديسكتوب، ٢×٢ على الجوال ---------- */
+.emergency-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.emergency-bar a{
+  flex:none;background:#F7E9E7;color:#8E2B24;border:1px solid #EBCFCB;
+  box-shadow:none;border-radius:12px;padding:10px 8px;
+  font-size:.92rem;font-weight:800;line-height:1.45;
+}
+.emergency-bar a:hover{background:#F0DAD6;color:#7A1F19;text-decoration:none}
+.emergency-bar .num{display:block;font-size:1.25rem;letter-spacing:.5px;margin-top:1px}
+
+/* ---------- الفهرس الداخلي ---------- */
+.toc{max-width:64ch}
+
+/* ---------- رسومات الأقسام ---------- */
+.content figure{margin:0 0 18px}
+.content figure svg{max-height:300px;width:auto;display:block;margin-inline:auto}
+
+/* ---------- كارت واحد لكل زوج: الخرافة فوق والحقيقة تحتها ---------- */
+.myth-fact{
+  display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:18px 0;
+}
+.myth,.fact{border:0;border-radius:0;padding:14px 20px}
+.myth{background:var(--danger-soft);border-inline-start:6px solid var(--danger)}
+.fact{background:var(--card);border-inline-start:6px solid var(--ok)}
+.myth h3,.fact h3{font-size:.95rem;margin:0 0 2px;letter-spacing:.5px}
+.myth p,.fact p{margin:0}
+.fact ul{margin:8px 0 0;padding-inline-start:1.2em}
+.fact li{margin:4px 0}
+
+/* ---------- صفحة الاختبار ---------- */
+#quiz-box{margin-top:18px}
+.quiz-q{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px;
+}
+.quiz-q>p:first-child{margin:0 0 12px;font-weight:800;color:var(--text);line-height:1.8}
+.quiz-opt{
+  display:block;width:100%;text-align:start;font:inherit;font-size:1rem;
+  background:#fff;color:var(--text);border:2px solid var(--border);border-radius:12px;
+  padding:10px 14px;margin:0 0 8px;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--primary-light);background:var(--primary-soft)}
+.quiz-opt:disabled{cursor:default;opacity:1}
+.quiz-opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:800}
+.quiz-opt.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger);font-weight:800}
+.quiz-feedback{margin:10px 0 0;font-size:.98rem;color:var(--muted);line-height:1.8}
+.quiz-feedback:not(.show){display:none}
+
+/* ---------- الجوال ---------- */
+@media (max-width:860px){
+  .emergency-bar{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+  .emergency-bar a{padding:8px 6px;font-size:.85rem}
+  .emergency-bar .num{font-size:1.15rem}
+  .content figure svg{max-height:230px}
+  .quiz-opt{font-size:.97rem;padding:9px 12px}
+}
